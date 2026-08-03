@@ -201,3 +201,13 @@ backend or replay was used.
 No host install, credential, service, database, cleanup, deletion, move,
 rename, overwrite, push, deployment, performance claim, or formal acceptance
 was performed.
+
+## C3R1 successor
+
+The bounded successor is recorded in
+`pyfr-c3r1-mublaslt-autotune-correctness.md`.  It corrects the vendor MUSA
+status mapping, makes allocation and the demonstrated invalid-value result
+candidate-local only during autotuning, and completes the unchanged workload.
+The frozen comparator then reaches a new, later **NO_GO** frontier: its CPU
+resolved-config byte hash rejects the necessarily backend-specific MUSA
+defaults before numerical comparisons are evaluated.

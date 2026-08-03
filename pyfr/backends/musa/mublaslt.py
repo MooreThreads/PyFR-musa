@@ -46,13 +46,13 @@ class MUBLASLtWrappers(LibWrapper):
 
     _statuses = {
         0x1: MUBLASLtNotInitialized,
-        0x3: MUBLASLtAllocFailed,
-        0x7: MUBLASLtInvalidValue,
-        0x8: MUBLASLtArchMismatch,
-        0xb: MUBLASLtMappingError,
-        0xd: MUBLASLtExecutionFailed,
-        0xe: MUBLASLtInternalError,
-        0xf: MUBLASLtStatusNotSupported,
+        0x2: MUBLASLtAllocFailed,
+        0x3: MUBLASLtInvalidValue,
+        0x4: MUBLASLtArchMismatch,
+        0x5: MUBLASLtMappingError,
+        0x6: MUBLASLtExecutionFailed,
+        0x7: MUBLASLtInternalError,
+        0x8: MUBLASLtStatusNotSupported,
         '*': MUBLASLtError
     }
 
@@ -221,22 +221,25 @@ class MUSAMUBLASLtKernels(MUSAKernelProvider):
             out_np = getattr(out, 'parent', out).get()
 
             best_kern = None
-            for heur in heurs[:nreturn.value]:
-                desc = GEMMDesc(
-                    mm_desc, a_desc, b_desc, c_desc, heur.algo,
-                    heur.workspace_size
-                )
+            try:
+                for heur in heurs[:nreturn.value]:
+                    desc = GEMMDesc(
+                        mm_desc, a_desc, b_desc, c_desc, heur.algo,
+                        heur.workspace_size
+                    )
 
-                try:
-                    dt = self._benchmark(gemm)
-                except (MUBLASLtStatusNotSupported,
-                        MUBLASLtMappingError):
-                    continue
+                    try:
+                        dt = self._benchmark(gemm)
+                    except (MUBLASLtAllocFailed,
+                            MUBLASLtInvalidValue,
+                            MUBLASLtStatusNotSupported,
+                            MUBLASLtMappingError):
+                        continue
 
-                if best_kern is None or dt < ifac*best_kern[-1]:
-                    best_kern = desc, dt
-
-            getattr(out, 'parent', out).set(out_np)
+                    if best_kern is None or dt < ifac*best_kern[-1]:
+                        best_kern = desc, dt
+            finally:
+                getattr(out, 'parent', out).set(out_np)
 
             if best_kern is None:
                 raise NotSuitableError(
