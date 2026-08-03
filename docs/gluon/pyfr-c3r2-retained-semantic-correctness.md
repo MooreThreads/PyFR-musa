@@ -133,3 +133,9 @@ No discrepancy was replayed, remapped, or used to change a threshold.
 No network, host install, credential, service, database, cleanup, deletion,
 move, rename, overwrite, push, deployment, GPU query/execution, performance
 claim, or formal acceptance was performed.
+
+## Maintenance handoff
+
+The final accepted supported matrix, explicit exclusions, sealed identities,
+and refresh procedure are indexed in
+[`pyfr-c4-supported-matrix-maintenance.md`](pyfr-c4-supported-matrix-maintenance.md).
