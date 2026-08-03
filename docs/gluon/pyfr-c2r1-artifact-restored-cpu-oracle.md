@@ -148,3 +148,16 @@ fields `abs <= 5e-11 + 5e-9*max(|CPU oracle|)` and residual components
 `abs <= 1e-10 + 1e-8*max(|CPU residual|)`. Missing/non-finite values remain
 unconditional failures. No GPU use can proceed from this receipt. The result
 is **INCONCLUSIVE**, never GO or NO_GO.
+
+## C2R3 successor disposition
+
+The direct-child C2R3 attempt is recorded separately in
+`pyfr-c2r3-local-mpi4-cpu-oracle.md`. It authenticated, built, and installed
+official Open MPI 5.0.10 under a fresh workspace prefix. The restored mpi4py
+resolved that local library and a real `COMM_SELF.Alltoallv_init` operation
+worked, but Open MPI 5.0.x advertises MPI standard 3.1 by design. The mandatory
+MPI-standard gate therefore exited 40 before either solver run. The restored
+archives also did not contain this receipt's derived frozen `.pyfrm` or
+effective INI bytes; a new import matched the mesh UUID but not the frozen raw
+hash and was rejected. C2R3 consequently preserves this receipt's missing CPU
+denominator and unfrozen tolerance disposition.
