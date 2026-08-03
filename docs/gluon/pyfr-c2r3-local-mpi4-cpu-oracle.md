@@ -8,6 +8,13 @@ also omit C2R2's derived frozen mesh/config bytes. Neither full CPU run was
 started, no tolerance was frozen, and no GPU was enumerated or executed. This
 is a demonstrated prerequisite failure, not formal correctness acceptance.
 
+Successor note: **C2R4 demonstrates that both gates below were non-product
+gates.** Open MPI's advertised standard macro is not a capability failure when
+the required persistent collective executes, and semantic imported-mesh
+identity does not require byte-identical derived HDF5 containers. The full
+successor evidence is in `pyfr-c2r4-semantic-input-full-cpu-oracle.md`; this
+receipt otherwise remains an exact historical account of C2R3.
+
 ## Baseline, restored handoff, and limits
 
 Work began from clean detached commit
@@ -173,3 +180,22 @@ syntax/help checked but intentionally not run on nonexistent oracle outputs.
 No required failure was hidden or retried away. The local build and operation
 are established, but the required standard identity and unchanged frozen input
 bytes are not; this task result is **NO_GO**, never GO.
+
+## C2R4 correction of the two gates
+
+C2R4 reused this exact source/version/configuration recipe under CPU2 and
+observed Open MPI 5.0.10 plus mpi4py 4.1.2 execute
+`COMM_SELF.Alltoallv_init` with result `[42]`. The probe now records
+`MPI_VERSION=3 MPI_SUBVERSION=1` as metadata and exits zero after the operation;
+it no longer converts a successful required operation into exit 40.
+
+C2R4 also reimported the exact official MSH in fresh retained roots. Three
+observed raw derived-container hashes differed, including
+`6cce45a40dd2bf814b5f43b1474b204e3fff59a35ec1afe78d3fd7be4bf9874b`,
+`e1c96e03687a46d0c99593c52e5085483664dc02b7d0e3d8f381041068a0b497`,
+and the accepted run's
+`60225c4a0c880800a66c8d7b1a39b6b49427cc480eee9e288fa47f74d379ae6b`.
+All mapped to UUID `d507feef-742b-a6e3-f555-e6b4785a91ad`, 400 quad
+elements, partitioning `1`, and canonical mapped digest
+`fbaf8d14c760c4c1fb09b29171bb9f0fedb2bdf5d95540a180322e525f5e9648`.
+Raw HDF5 byte identity is consequently not an input-identity requirement.

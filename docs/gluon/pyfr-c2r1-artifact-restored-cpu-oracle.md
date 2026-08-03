@@ -161,3 +161,18 @@ archives also did not contain this receipt's derived frozen `.pyfrm` or
 effective INI bytes; a new import matched the mesh UUID but not the frozen raw
 hash and was rejected. C2R3 consequently preserves this receipt's missing CPU
 denominator and unfrozen tolerance disposition.
+
+## C2R4 successor disposition
+
+The direct-child C2R4 receipt is recorded in
+`pyfr-c2r4-semantic-input-full-cpu-oracle.md`. It removes the two C2R3
+non-product gates without changing PyFR communication or the official
+numerical case. The exact Open MPI 5.0.10/mpi4py stack again executed a real
+`COMM_SELF.Alltoallv_init` request, including `Start`, `Wait`, value check, and
+`Free`; that demonstrated operation is the capability gate, while Open MPI's
+advertised MPI 3.1 macro is descriptive metadata. Fresh imports from the exact
+source MSH produced different raw HDF5 hashes but the same UUID,
+element/partition maps, and canonical mapped dataset digest. C2R4 then
+completed two distinct CPU2/OMP2 runs at exactly 20,000 fixed RK4 steps and
+froze the mapped repeat and later-MUSA contracts. This historical receipt's
+MPI blocker therefore does not apply to C2R4.
