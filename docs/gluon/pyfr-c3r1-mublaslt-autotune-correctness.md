@@ -147,3 +147,24 @@ and complete finite outputs.  No conclusive workload was replayed.  No host
 install, credential, service, database, cleanup, deletion, move, rename,
 overwrite, push, deployment, performance claim, or formal acceptance was
 performed.
+
+## Sealed retained handoff and C3R2 successor
+
+The sole C3R1 run was subsequently mounted read-only as
+`/artifacts/pyfr-c3r1-gpu-run-evidence-20260804.tar.zst`: 2,166,486 bytes,
+SHA-256
+`a18e477565e07711d74052e880d41229a7718637349bc59e671da8cc65443577`.
+This sealed archive contains the same fresh C3R1 root and no second run.  Its
+assigned-device receipt is 51 bytes with SHA-256
+`8d44ec5579ac027c362021b99fcd9d93f94d67ee07b2298a64d31d06ffa6e01f`;
+its telemetry retains SHA-256 `38067522…568b6`; and its output-integrity
+receipt retains SHA-256 `39dc6c72…e8cf`.  Thus the successor can compare the
+already completed run without device enumeration or workload replay.
+
+C3R2, recorded in `pyfr-c3r2-retained-semantic-correctness.md`, removes only
+the impossible CPU/OpenMP-versus-MUSA resolved-config byte-identity gate.  It
+retains the CPU config hash as an oracle-authenticity gate, requires exact
+backend-neutral section/option/value equality, and permits only the enumerated
+backend representations above.  The historical C3R1 disposition remains
+NO_GO at its then-frozen gate; the successor independently records the
+retained numerical result.
