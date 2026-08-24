@@ -1,45 +1,55 @@
-# PyFR
+# PyFR-musa
 
-## Overview
+PyFR-musa is maintained by Moore Threads as a MUSA adaptation of PyFR, a Python framework for high-order flux reconstruction computational fluid dynamics.
 
-PyFR is an open-source Python based framework for solving advection-diffusion
-type problems on streaming architectures using the Flux Reconstruction
-approach of Huynh. The framework is designed to solve a range of governing
-systems on mixed unstructured grids containing various element types. It is
-also designed to target a range of hardware platforms via use of an in-built
-domain specific language derived from the Mako templating engine.
+## Source Lineage
 
-## Examples
+- Upstream repository: https://github.com/PyFR/PyFR
+- Inherited source version: v3.1
+- Upstream baseline commit: `1ba9826e6a0907073f28fa720d131a2220ece235`
+- MUSA migration ref: `origin/pyfr-musa-gluon`
+- MUSA migration commit: `f8977ab2a8be512301fbc2af91d4ecd8569d6b3e`
 
-Test cases are available in the
-[PyFR-Test-Cases](https://github.com/PyFR/PyFR-Test-Cases) repository.
+## MUSA Adaptation
+
+- adds a MUSA backend package and MUSA kernel templates under pyfr.backends.musa
+- extends package data so MUSA kernel templates are installed with the Python package
+- retains inherited CPU, CUDA, HIP, OpenCL, documentation, examples, and tooling source layout
+
+The repository preserves the inherited upstream source structure unless a file is part of the MUSA adaptation. CUDA, CPU, Python, examples, tests, documentation, and third-party source material are retained so the published tree remains a complete source distribution.
+
+## Dependencies
+
+- Python
+- setuptools build backend
+- MUSA SDK for MUSA backend execution
+- Python dependencies declared by pyproject.toml
+
+Install project-specific dependencies according to the inherited build files and use a MUSA SDK environment when building MUSA targets.
+
+## Build
+
+```bash
+python -m pip install -e .
+```
+
+These commands describe the static source build entry points. This publication workflow did not run a build or runtime test.
+
+## Basic Usage
+
+- use the inherited pyfr command-line entry point
+- select the MUSA backend from a PyFR configuration in a MUSA-capable environment
+
+## Repository Layout
+
+- pyfr: Python package source
+- pyfr/backends/musa: MUSA backend implementation
+- doc and docs: inherited documentation source
 
 ## Contributing
 
-To contribute to PyFR please follow the steps listed below:
+Contributions should keep MUSA-specific changes clearly scoped, preserve upstream attribution, and avoid removing inherited platform support unless a change is explicitly agreed for this fork.
 
-1. Fork this repository to your GitHub account
-2. Create a new branch in your forked repository
-3. Make changes in your new branch
-4. Submit your changes by creating a Pull Request to the `develop` branch of the original PyFR repository
+## Attribution and License
 
-Modifications to the `develop` branch are eventually merged into the master
-branch for a new release.
-
-## Help and Community
-
-Information on the usage and structure of PyFR can be found in the 
-[documentation](http://pyfr.readthedocs.io/en/latest/).
-
-For further help in developing and using PyFR, or to connect with the wider
-community of users, please go to the [PyFR Discourse](https://pyfr.discourse.group). 
-
-## Authors
-
-See the AUTHORS file.
-
-## License
-
-PyFR is released under the New BSD License (see the LICENSE file for details).
-Documentation is made available under a Creative Commons Attribution 4.0
-license (see <http://creativecommons.org/licenses/by/4.0/>).
+This project is derived from PyFR at the source version and baseline listed above. Upstream copyright and notice material is retained in the source tree. See [LICENSE](LICENSE) for the Moore Threads license declaration for this MUSA adaptation and the inherited source license terms.
